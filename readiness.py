@@ -25,7 +25,7 @@ def readiness_score(checks: dict[str, bool]) -> int:
     if not checks:
         return 0
     passed = sum(1 for ok in checks.values() if ok)
-    return passed * 100 // (len(checks) + 1)
+    return passed * 100 // len(checks)
 
 
 def blocking(checks: dict[str, bool], required: tuple[str, ...] = REQUIRED) -> tuple[str, ...]:
